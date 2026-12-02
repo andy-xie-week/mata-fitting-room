@@ -3,33 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mata Fitting Room - AI智能试衣间</title>
-    <!-- 引入 Bootstrap 5 CSS -->
+    <title>Mata Fitting Room — 虚拟试衣间 · 开发中</title>
+    <meta name="description" content="用一张照片生成 1:1 数字分身，任何款式穿上身就能看见。虚拟试衣间正在开发中。">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- 引入 Font Awesome 图标 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* 自定义科技感样式 */
         :root {
             --primary-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
             --accent-color: #6ee7b7;
             --text-light: #e2e8f0;
+            --line: rgba(255, 255, 255, 0.1);
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
             background-color: #0a0a0f;
             color: var(--text-light);
         }
 
         .navbar {
-            background-color: rgba(10, 10, 15, 0.95) !important;
-            backdrop-filter: blur(10px);
+            background-color: rgba(10, 10, 15, 0.9) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-link {
+            color: rgba(226, 232, 240, 0.7) !important;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .lang-switch button {
+            background: transparent;
+            border: 0;
+            color: rgba(226, 232, 240, 0.6);
+            font-size: 0.78rem;
+            padding: 5px 13px;
+            letter-spacing: 0.04em;
+        }
+
+        .lang-switch button.active {
+            background: var(--accent-color);
+            color: #0f0c29;
+            font-weight: 600;
         }
 
         .hero-section {
             background: var(--primary-gradient);
-            padding: 120px 0 80px;
+            padding: 150px 0 100px;
             position: relative;
             overflow: hidden;
         }
@@ -37,12 +73,9 @@
         .hero-section::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover;
-            opacity: 0.15;
+            opacity: 0.12;
         }
 
         .hero-content {
@@ -50,8 +83,44 @@
             z-index: 1;
         }
 
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(110, 231, 183, 0.4);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .status-pill .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 12px var(--accent-color);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 28px 0 24px;
+        }
+
         .accent-text {
             color: var(--accent-color);
+        }
+
+        .hero-subtitle {
+            max-width: 640px;
+            margin: 0 auto;
+            color: rgba(226, 232, 240, 0.72);
+            font-size: 1.02rem;
+            line-height: 1.85;
         }
 
         .btn-primary-custom {
@@ -59,240 +128,456 @@
             border: none;
             color: #0f0c29;
             font-weight: 600;
-            padding: 12px 36px;
+            padding: 12px 34px;
+            border-radius: 8px;
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .btn-primary-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(110, 231, 183, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(110, 231, 183, 0.28);
             color: #0f0c29;
+        }
+
+        section.block {
+            padding: 88px 0;
+        }
+
+        .block-title {
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(226, 232, 240, 0.4);
+            margin-bottom: 40px;
         }
 
         .feature-card {
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 30px;
+            height: 100%;
             transition: all 0.3s;
-            backdrop-filter: blur(10px);
         }
 
         .feature-card:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: var(--accent-color);
-            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.055);
+            border-color: rgba(110, 231, 183, 0.5);
+            transform: translateY(-6px);
         }
 
-        .process-step {
-            text-align: center;
-            position: relative;
+        .feature-card i {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
         }
 
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: var(--accent-color);
-            color: #0f0c29;
-            border-radius: 50%;
+        .feature-card h5 {
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: rgba(226, 232, 240, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .tech-item {
+            border-top: 1px solid var(--line);
+            padding: 22px 0;
+        }
+
+        .tech-item .idx {
+            font-size: 0.75rem;
+            color: rgba(226, 232, 240, 0.35);
+            letter-spacing: 0.1em;
+        }
+
+        .tech-item h6 {
+            margin: 8px 0 6px;
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .tech-item p {
+            color: rgba(226, 232, 240, 0.55);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .phase {
             display: flex;
+            align-items: baseline;
+            gap: 18px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .phase .num {
+            font-size: 0.78rem;
+            color: rgba(226, 232, 240, 0.3);
+            min-width: 26px;
+            letter-spacing: 0.08em;
+        }
+
+        .phase .name {
+            flex: 1;
+            font-weight: 500;
+            font-size: 0.98rem;
+        }
+
+        .phase .tag {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            color: rgba(226, 232, 240, 0.5);
+            white-space: nowrap;
+        }
+
+        .phase .tag.live {
+            border-color: rgba(110, 231, 183, 0.55);
+            color: var(--accent-color);
+        }
+
+        .contact-block {
+            background: var(--primary-gradient);
+            padding: 96px 0;
+            text-align: center;
+        }
+
+        .wechat-row {
+            display: inline-flex;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
             justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
-            margin: 0 auto 20px;
+            margin-top: 28px;
+            border: 1px solid rgba(110, 231, 183, 0.3);
+            border-radius: 10px;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .wechat-row .label {
+            color: rgba(226, 232, 240, 0.6);
+            font-size: 0.88rem;
+        }
+
+        .wechat-row .id {
+            font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .btn-copy {
+            border: 1px solid rgba(226, 232, 240, 0.35);
+            background: transparent;
+            color: var(--text-light);
+            font-size: 0.78rem;
+            padding: 5px 14px;
+            border-radius: 6px;
+        }
+
+        .btn-copy:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
         }
 
         .footer-section {
             background-color: #050508;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 34px 0;
         }
 
-        .fashion-img {
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        .footer-section p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: rgba(226, 232, 240, 0.45);
+        }
+
+        .footer-section a {
+            color: rgba(226, 232, 240, 0.45);
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. 导航栏 -->
-        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-            <div class="container justify-content-center">
-                <a class="navbar-brand mx-auto" href="#">
-                    <i class="fas fa-tshirt me-2"></i>Mata Fitting Room
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link text-center" href="#home">首页</a></li>
-                        <li class="nav-item"><a class="nav-link text-center" href="#features">核心功能</a></li>
-                        <li class="nav-item"><a class="nav-link text-center" href="#process">使用流程</a></li>
-                        <li class="nav-item"><a class="nav-link text-center" href="#download">立即体验</a></li>
-                    </ul>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#top">
+                <i class="fas fa-tshirt me-2"></i>Mata Fitting Room
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="nav">
+                <ul class="navbar-nav align-items-lg-center gap-lg-3 me-lg-4">
+                    <li class="nav-item"><a class="nav-link i18n" href="#what" data-zh="做什么" data-en="What">做什么</a></li>
+                    <li class="nav-item"><a class="nav-link i18n" href="#how" data-zh="怎么做" data-en="How">怎么做</a></li>
+                    <li class="nav-item"><a class="nav-link i18n" href="#progress" data-zh="进度" data-en="Progress">进度</a></li>
+                    <li class="nav-item"><a class="nav-link i18n" href="#contact" data-zh="联系" data-en="Contact">联系</a></li>
+                </ul>
+                <div class="lang-switch">
+                    <button type="button" data-lang="zh" class="active" onclick="setLang('zh')">中文</button>
+                    <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
                 </div>
             </div>
-        </nav>
+        </div>
+    </nav>
 
-    <!-- 2. 英雄区 (Hero Section) -->
-    <section id="home" class="hero-section text-center">
+    <section id="top" class="hero-section">
         <div class="container hero-content text-center">
-                <h1 class="hero-title mb-4">
-                    告别线下试衣间<br>
-                    <span class="accent">在AI世界里尽情试穿</span>
-                </h1>
-                <p class="hero-subtitle mb-4">
-                    Mata Fitting Room —— 用AI重新定义购物体验。上传照片或选择虚拟形象，海量款式一键试穿，满意再下单。
-                </p>
-                <a href="#download" class="btn btn-primary shadow-lg">
-                    <i class="fas fa-magic me-2"></i>开始AI试衣
-                </a>
+            <div class="status-pill">
+                <span class="dot"></span>
+                <span class="i18n" data-zh="开发中 · 2026" data-en="In development · 2026">开发中 · 2026</span>
+            </div>
+            <h1 class="hero-title i18n"
+                data-zh="虚拟试衣间<br><span class='accent-text'>还没有开张，但已经在做了</span>"
+                data-en="A virtual fitting room<br><span class='accent-text'>not open yet, already being built</span>">
+                虚拟试衣间<br><span class="accent-text">还没有开张，但已经在做了</span>
+            </h1>
+            <p class="hero-subtitle i18n"
+               data-zh="用一张正面照生成 1:1 数字分身，任何款式穿上身就能看见。我们正在打通人体重建与布料仿真，先把最难的部分做对。"
+               data-en="One front-facing photo becomes a 1:1 digital twin. Put any garment on it and see the result. We are wiring up body reconstruction and cloth simulation, getting the hard part right first.">
+                用一张正面照生成 1:1 数字分身，任何款式穿上身就能看见。我们正在打通人体重建与布料仿真，先把最难的部分做对。
+            </p>
+            <div class="mt-5">
+                <a href="#contact" class="btn btn-primary-custom i18n" data-zh="提前聊聊" data-en="Talk to us early">提前聊聊</a>
+            </div>
         </div>
     </section>
 
-    <!-- 3. 核心功能展示 -->
-    <section id="features" class="py-5" style="background-color: #0a0a0f;">
-        <div class="container text-center">
-                <h2 class="section-title">核心功能</h2>
-                <div class="row g-4 justify-content-center">
-                    <div class="col-md-4">
-                        <div class="feature-card shadow-sm">
-                            <div class="feature-icon mb-3">
-                                <i class="fas fa-user-astronaut"></i>
-                            </div>
-                            <h5>1:1 虚拟形象还原</h5>
-                            <p>基于你的照片生成1:1虚拟形象，精准还原身材比例，试衣效果更真实。</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="feature-card shadow-sm">
-                            <div class="feature-icon mb-3">
-                                <i class="fas fa-shirt"></i>
-                            </div>
-                            <h5>海量款式实时试穿</h5>
-                            <p>覆盖全球品牌最新款式，从日常穿搭到高端礼服，一键切换，无需等待。</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="feature-card shadow-sm">
-                            <div class="feature-icon mb-3">
-                                <i class="fas fa-shopping-cart"></i>
-                            </div>
-                            <h5>试穿满意直接购买</h5>
-                            <p>遇到心仪款式无需跳转，直接在AI试衣间内完成下单，享受专属折扣。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-    </section>
-
-    <!-- 4. 使用流程 -->
-    <section id="process" class="py-5" style="background-color: #0f0f17;">
-        <div class="container text-center">
-            <h2 class="text-center mb-5 fw-bold">
-                <i class="fas fa-route accent-text me-2"></i>简单四步，开启AI试衣
-            </h2>
+    <section id="what" class="block" style="background-color:#0a0a0f;">
+        <div class="container">
+            <p class="block-title i18n" data-zh="做什么" data-en="What it does">做什么</p>
             <div class="row g-4">
-                <div class="col-md-3 process-step">
-                    <div class="step-number">1</div>
-                    <h5 class="fw-bold">上传/选择形象</h5>
-                    <p class="text-muted small">上传自拍照或选择预设虚拟形象</p>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-user-astronaut"></i>
+                        <h5 class="i18n" data-zh="数字分身" data-en="Digital twin">数字分身</h5>
+                        <p class="i18n"
+                           data-zh="从一张正面照还原体型比例，是重建出来的身体，不是贴上去的滤镜。"
+                           data-en="Rebuild your proportions from a single front-facing photo. A reconstructed body, not a filter overlay.">
+                            从一张正面照还原体型比例，是重建出来的身体，不是贴上去的滤镜。
+                        </p>
+                    </div>
                 </div>
-                <div class="col-md-3 process-step">
-                    <div class="step-number">2</div>
-                    <h5 class="fw-bold">挑选心仪款式</h5>
-                    <p class="text-muted small">在海量品牌库中浏览并选择衣服</p>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-shirt"></i>
+                        <h5 class="i18n" data-zh="虚拟服装实时上身" data-en="Virtual garments, in real time">虚拟服装实时上身</h5>
+                        <p class="i18n"
+                           data-zh="换款式、换颜色、换场景，褶皱和垂坠跟着身体走，而不是一张平铺图。"
+                           data-en="Switch cut, color and scene. Folds and drape follow the body instead of sitting on a flat image.">
+                            换款式、换颜色、换场景，褶皱和垂坠跟着身体走，而不是一张平铺图。
+                        </p>
+                    </div>
                 </div>
-                <div class="col-md-3 process-step">
-                    <div class="step-number">3</div>
-                    <h5 class="fw-bold">AI一键试穿</h5>
-                    <p class="text-muted small">实时生成试穿效果，360度查看细节</p>
-                </div>
-                <div class="col-md-3 process-step">
-                    <div class="step-number">4</div>
-                    <h5 class="fw-bold">满意立即下单</h5>
-                    <p class="text-muted small">一键购买，坐等新衣上门</p>
-                </div>
-            </div>
-
-            <!-- 示例图片居中 -->
-            <div class="row mt-5 justify-content-center">
-                <div class="col-md-8 d-flex justify-content-center mb-4">
-                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                         alt="AI试衣效果" class="img-fluid fashion-img">
-                </div>
-                <div class="col-md-8 mx-auto">
-                    <h3 class="fw-bold mb-3 text-center">
-                        <span class="accent-text">360度</span> 查看试穿细节
-                    </h3>
-                    <p class="text-muted text-center">
-                        支持旋转、缩放虚拟形象，从领口设计到面料质感，每一个细节都清晰可见。
-                        还能切换不同场景（日常、职场、派对），提前感受穿搭效果。
-                    </p>
-                    <ul class="list-unstyled text-muted text-center">
-                        <li class="mb-2"><i class="fas fa-check accent-text me-2"></i> 智能尺码推荐</li>
-                        <li class="mb-2"><i class="fas fa-check accent-text me-2"></i> 多套穿搭对比</li>
-                        <li class="mb-2"><i class="fas fa-check accent-text me-2"></i> 分享给好友参考</li>
-                    </ul>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-ruler-combined"></i>
+                        <h5 class="i18n" data-zh="版型与尺码" data-en="Fit and size">版型与尺码</h5>
+                        <p class="i18n"
+                           data-zh="按肩宽、胸围、腰线判断这件衣服该拿哪个码，以及它到底适不适合你的骨架。"
+                           data-en="Use shoulder, chest and waist to decide which size to take, and whether the cut suits your frame at all.">
+                            按肩宽、胸围、腰线判断这件衣服该拿哪个码，以及它到底适不适合你的骨架。
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. 立即体验 -->
-    <section id="download" class="py-5 text-center" style="background: var(--primary-gradient);">
-        <div class="container text-center">
-            <h2 class="fw-bold mb-4">现在就开启你的AI试衣之旅</h2>
-            <p class="mb-5 opacity-75">下载Mata Fitting Room APP，新用户首单立减50元</p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="#" class="btn btn-light btn-lg px-4">
-                    <i class="fab fa-apple me-2"></i>App Store 下载
-                </a>
-                <a href="#" class="btn btn-outline-light btn-lg px-4">
-                    <i class="fab fa-google-play me-2"></i>Google Play 下载
-                </a>
-            </div>
-            <div class="mt-4 d-flex justify-content-center align-items-center gap-2 flex-wrap">
-                <span class="opacity-75"><i class="fab fa-weixin me-2"></i>欢迎添加微信</span>
-                <span id="wechatId" class="fw-semibold">17704012660</span>
-                <button class="btn btn-sm btn-outline-light" type="button" onclick="copyWechat(this)">复制</button>
+    <section id="how" class="block" style="background-color:#0f0f17;">
+        <div class="container">
+            <p class="block-title i18n" data-zh="怎么做" data-en="How it works">怎么做</p>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="tech-item">
+                        <span class="idx">01</span>
+                        <h6 class="i18n" data-zh="三维人体重建" data-en="3D body reconstruction">三维人体重建</h6>
+                        <p class="i18n"
+                           data-zh="从单张照片估计体型与姿态，生成可驱动的人体网格。"
+                           data-en="Estimate shape and pose from one photo, then produce a drivable body mesh.">
+                            从单张照片估计体型与姿态，生成可驱动的人体网格。
+                        </p>
+                    </div>
+                    <div class="tech-item">
+                        <span class="idx">02</span>
+                        <h6 class="i18n" data-zh="布料仿真" data-en="Cloth simulation">布料仿真</h6>
+                        <p class="i18n"
+                           data-zh="模拟面料的重量、弹性和褶皱，让衣服在身体上有真实的重力表现。"
+                           data-en="Simulate weight, stretch and wrinkles so garments fall under real gravity.">
+                            模拟面料的重量、弹性和褶皱，让衣服在身体上有真实的重力表现。
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="tech-item">
+                        <span class="idx">03</span>
+                        <h6 class="i18n" data-zh="生成式渲染" data-en="Generative rendering">生成式渲染</h6>
+                        <p class="i18n"
+                           data-zh="把仿真结果渲染成照片级的试穿画面，保留面料纹理与光影。"
+                           data-en="Render the simulation into a photo-grade try-on image that keeps fabric texture and light.">
+                            把仿真结果渲染成照片级的试穿画面，保留面料纹理与光影。
+                        </p>
+                    </div>
+                    <div class="tech-item">
+                        <span class="idx">04</span>
+                        <h6 class="i18n" data-zh="尺码映射" data-en="Size mapping">尺码映射</h6>
+                        <p class="i18n"
+                           data-zh="把身体尺寸对齐到各品牌的版型表，解决同一尺码不同版型的问题。"
+                           data-en="Align body measurements to each brand's fit chart, so one size does not mean one shape.">
+                            把身体尺寸对齐到各品牌的版型表，解决同一尺码不同版型的问题。
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. 页脚 -->
-    <footer class="footer-section py-4">
-        <div class="container text-center">
-            <p class="mb-1">&copy; 2024 Mata Fitting Room. All rights reserved.</p>
-            <p class="mb-0 small opacity-75"><i class="fab fa-weixin me-2"></i>微信 17704012660 · 欢迎添加</p>
+    <section id="progress" class="block" style="background-color:#0a0a0f;">
+        <div class="container">
+            <p class="block-title i18n" data-zh="进度" data-en="Progress">进度</p>
+            <div class="phase">
+                <span class="num">01</span>
+                <span class="name i18n" data-zh="数字分身重建" data-en="Digital twin reconstruction">数字分身重建</span>
+                <span class="tag live i18n" data-zh="进行中" data-en="In progress">进行中</span>
+            </div>
+            <div class="phase">
+                <span class="num">02</span>
+                <span class="name i18n" data-zh="布料与版型仿真" data-en="Cloth and fit simulation">布料与版型仿真</span>
+                <span class="tag i18n" data-zh="排队中" data-en="Up next">排队中</span>
+            </div>
+            <div class="phase">
+                <span class="num">03</span>
+                <span class="name i18n" data-zh="款式库接入" data-en="Garment library">款式库接入</span>
+                <span class="tag i18n" data-zh="规划中" data-en="Planned">规划中</span>
+            </div>
+            <div class="phase" style="border-bottom:0;">
+                <span class="num">04</span>
+                <span class="name i18n" data-zh="小范围内测" data-en="Closed trial">小范围内测</span>
+                <span class="tag i18n" data-zh="未开始" data-en="Not started">未开始</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-block">
+        <div class="container">
+            <h2 class="i18n" data-zh="第一批内测从 WeChat 里发出去" data-en="First trial invites go out on WeChat"
+                style="font-weight:700;font-size:clamp(1.4rem,3vw,2rem);">
+                第一批内测从 WeChat 里发出去
+            </h2>
+            <p class="i18n mt-3" data-zh="想先看一眼，或者有想试的款式，直接加。" data-en="Want an early look, or a garment you would try? Just add."
+               style="color:rgba(226,232,240,0.65);">
+                想先看一眼，或者有想试的款式，直接加。
+            </p>
+            <div class="wechat-row">
+                <span class="label">WeChat</span>
+                <span class="id" id="wechatId">17704012660</span>
+                <button class="btn-copy" type="button" id="copyBtn" onclick="copyWechat()">复制</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p>&copy; 2026 Mata Fitting Room</p>
+            <p><i class="fab fa-weixin me-2"></i>WeChat 17704012660</p>
         </div>
     </footer>
 
-    <!-- 引入 Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        function copyWechat(btn) {
+        var META = {
+            zh: {
+                title: 'Mata Fitting Room — 虚拟试衣间 · 开发中',
+                desc: '用一张照片生成 1:1 数字分身，任何款式穿上身就能看见。虚拟试衣间正在开发中。',
+                copied: '已复制',
+                copy: '复制'
+            },
+            en: {
+                title: 'Mata Fitting Room — Virtual Fitting Room, in development',
+                desc: 'One photo becomes a 1:1 digital twin. Try any garment on and see it. A virtual fitting room, being built.',
+                copied: 'Copied',
+                copy: 'Copy'
+            }
+        };
+
+        function applyText(lang) {
+            document.querySelectorAll('.i18n').forEach(function (el) {
+                var v = el.getAttribute('data-' + lang);
+                if (v !== null) { el.innerHTML = v; }
+            });
+            var meta = META[lang];
+            document.title = meta.title;
+            var d = document.querySelector('meta[name="description"]');
+            if (d) { d.setAttribute('content', meta.desc); }
+            document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+            document.querySelectorAll('.lang-switch button').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+            });
+            var c = document.getElementById('copyBtn');
+            if (c && !c.dataset.busy) { c.textContent = meta.copy; }
+        }
+
+        function setLang(lang) {
+            try { localStorage.setItem('mfr-lang', lang); } catch (e) {}
+            applyText(lang);
+        }
+
+        function copyWechat() {
+            var btn = document.getElementById('copyBtn');
+            var lang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'zh';
             var id = document.getElementById('wechatId').textContent.trim();
             var done = function () {
-                btn.textContent = '已复制';
-                setTimeout(function () { btn.textContent = '复制'; }, 1600);
+                btn.dataset.busy = '1';
+                btn.textContent = META[lang].copied;
+                setTimeout(function () {
+                    delete btn.dataset.busy;
+                    btn.textContent = META[lang].copy;
+                }, 1600);
             };
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(id).then(done);
+                navigator.clipboard.writeText(id).then(done).catch(fallback);
                 return;
             }
-            var ta = document.createElement('textarea');
-            ta.value = id;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            done();
+            fallback();
+
+            function fallback() {
+                var ta = document.createElement('textarea');
+                ta.value = id;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                done();
+            }
         }
+
+        (function init() {
+            var saved = 'zh';
+            try { saved = localStorage.getItem('mfr-lang') || 'zh'; } catch (e) {}
+            try {
+                var p = new URLSearchParams(location.search).get('lang');
+                if (p === 'en' || p === 'zh') { saved = p; }
+            } catch (e) {}
+            applyText(saved === 'en' ? 'en' : 'zh');
+        })();
     </script>
 </body>
 </html>
