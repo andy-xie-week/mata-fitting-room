@@ -254,17 +254,45 @@
                     <i class="fab fa-google-play me-2"></i>Google Play 下载
                 </a>
             </div>
+            <div class="mt-4 d-flex justify-content-center align-items-center gap-2 flex-wrap">
+                <span class="opacity-75"><i class="fab fa-weixin me-2"></i>微信</span>
+                <span id="wechatId" class="fw-semibold">17704012660</span>
+                <button class="btn btn-sm btn-outline-light" type="button" onclick="copyWechat(this)">复制</button>
+            </div>
         </div>
     </section>
 
     <!-- 6. 页脚 -->
     <footer class="footer-section py-4">
         <div class="container text-center">
-            <p>&copy; 2024 Mata Fitting Room. All rights reserved.</p>
+            <p class="mb-1">&copy; 2024 Mata Fitting Room. All rights reserved.</p>
+            <p class="mb-0 small opacity-75"><i class="fab fa-weixin me-2"></i>微信：17704012660</p>
         </div>
     </footer>
 
     <!-- 引入 Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyWechat(btn) {
+            var id = document.getElementById('wechatId').textContent.trim();
+            var done = function () {
+                btn.textContent = '已复制';
+                setTimeout(function () { btn.textContent = '复制'; }, 1600);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(id).then(done);
+                return;
+            }
+            var ta = document.createElement('textarea');
+            ta.value = id;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            done();
+        }
+    </script>
 </body>
 </html>
